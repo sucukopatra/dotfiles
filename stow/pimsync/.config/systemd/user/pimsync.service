@@ -2,6 +2,7 @@
 Description=pimsync daemon
 
 [Service]
+ExecStartPre=-/usr/bin/pimsync resolve-conflicts
 ExecStart=/usr/bin/pimsync daemon
 Restart=on-failure
 RestartSec=30

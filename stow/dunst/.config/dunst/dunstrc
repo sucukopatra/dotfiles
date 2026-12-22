@@ -12,9 +12,7 @@
     frame_width = 2
     frame_color = "#2a2a2a"
     corner_radius = 6
-    separator_height = 1
-    separator_color = "#1e1e1e"
-    gap_size = 6                  # gaps between notifications; disables separator_height
+    gap_size = 6                  # gaps between notifications
     padding = 10
     horizontal_padding = 12
     text_icon_padding = 10

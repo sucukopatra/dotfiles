@@ -6,6 +6,7 @@ set -uo pipefail
 
 WALLPAPER_DIR="${WALLPAPER_DIR:-$HOME/media/photos/wallpapers}"
 NEXT="${XDG_STATE_HOME:-$HOME/.local/state}/wallpaper"
+mkdir -p "${NEXT%/*}"
 
 queue_next() {
   local skip=() pick

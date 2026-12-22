@@ -104,14 +104,17 @@ if prompt_yn "Set up CS50 development environment?" "n"; then
 fi
 
 if prompt_yn "Install Claude Code?"; then
-  command -v claude >/dev/null 2>&1 || curl -fsSL https://claude.ai/install.sh | bash
+  command -v claude >/dev/null 2>&1 || curl -fsSL https://claude.ai/install.sh | bash \
+    || echo "WARNING: could not install Claude Code; continuing without it." >&2
 fi
 
 export PATH="$HOME/.local/bin:$PATH"
 if [[ $UNITY_DEV == 1 ]] && command -v claude >/dev/null 2>&1 && command -v unity >/dev/null 2>&1; then
   echo "Connecting Claude Code to Unity..."
-  unity mcp configure claude-code --yes --no-banner
-  unity skill install claude-code --yes --no-banner
+  unity mcp configure claude-code --yes --no-banner \
+    || echo "WARNING: could not add the Unity MCP server to Claude Code." >&2
+  unity skill install claude-code --yes --no-banner \
+    || echo "WARNING: could not install the Unity skill for Claude Code." >&2
 fi
 
 if [[ "$SHELL" != */zsh ]]; then
@@ -125,11 +128,13 @@ if [[ "$SHELL" != */zsh ]]; then
 fi
 
 if command -v pkgfile >/dev/null 2>&1; then
-    compgen -G "/var/cache/pkgfile/*.files" >/dev/null || sudo pkgfile --update
+    compgen -G "/var/cache/pkgfile/*.files" >/dev/null || sudo pkgfile --update \
+      || echo "WARNING: could not download the pkgfile database." >&2
     enable_services pkgfile-update.timer
 fi
 if is_installed systemd-resolvconf; then
     enable_services systemd-resolved
+    sudo ln -sf /run/systemd/resolve/stub-resolv.conf /etc/resolv.conf
 fi
 if is_installed bluez; then
     enable_services bluetooth

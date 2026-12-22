@@ -40,7 +40,7 @@ vim.api.nvim_create_autocmd("BufWritePre", {
   desc = "Create missing parent directories on write",
   callback = function(args)
     -- Skip oil://, fugitive:// and friends; only real paths need a mkdir.
-    if args.match:match("^%w%w+://") then
+    if args.match:match("^[%w-]+://") then
       return
     end
     vim.fn.mkdir(vim.fn.fnamemodify(args.match, ":p:h"), "p")
