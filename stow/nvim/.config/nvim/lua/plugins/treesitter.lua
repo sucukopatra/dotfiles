@@ -19,7 +19,6 @@ local ensure_installed = {
   "printf",
   "python",
   "query",
-  "racket",
   "regex",
   "toml",
   "typst",
@@ -31,11 +30,6 @@ local ensure_installed = {
   "xml",
   "yaml",
 }
-
--- Parsers that ship no indents query, where nvim-treesitter's indentexpr would
--- only copy the previous line's indent. Racket keeps Vim's Lisp indenting
--- instead ('lisp' + 'lispwords', set by $VIMRUNTIME/indent/racket.vim).
-local runtime_indent = { racket = true }
 
 return {
   "nvim-treesitter/nvim-treesitter",
@@ -65,9 +59,7 @@ return {
           return
         end
         vim.treesitter.start(args.buf, lang)
-        if not runtime_indent[lang] then
-          vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
-        end
+        vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
         vim.b[args.buf].ts_folds = true
       end,
     })

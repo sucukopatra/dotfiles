@@ -151,6 +151,6 @@ map("n", "<leader>cf", function()
   require("conform").format({ lsp_format = "fallback", async = true })
 end, { desc = "Format buffer" })
 
--- `<leader>cc` (compile & run) is defined per-filetype in after/ftplugin/c.lua,
--- racket.lua and typst.lua, buffer-locally, so it only exists where it
--- works. `<leader>cf` above stays global because conform handles every filetype.
+-- `<leader>cc` (compile & run) is defined per-filetype in after/ftplugin/c.lua
+-- and typst.lua, buffer-locally, so it only exists where it works.
+-- `<leader>cf` above stays global because conform handles every filetype.

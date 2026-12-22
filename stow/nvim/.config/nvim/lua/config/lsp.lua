@@ -12,7 +12,6 @@ vim.lsp.enable({
   "gdscript",
   "harper_ls",
   "lua_ls",
-  "racket_langserver",
   "tinymist",
 })
 

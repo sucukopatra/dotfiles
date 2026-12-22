@@ -22,10 +22,10 @@ polkit.addRule(function (action, subject) {
 
 notify() { dunstify -a vpn-menu -r 51820 "VPN" "$1" -t "${2:-3000}"; }
 
-# Makes config names listable; the .conf files themselves stay 0600.
-# Both happen in one pkexec, so a readable $WG_DIR means setup is done.
+# Makes config names listable; the files themselves become root-owned 0600.
 setup() {
-  pkexec /bin/bash -c 'printf "%s\n" "$3" > "$1" && chmod 644 "$1" && install -d -m 755 "$2"' \
+  pkexec /bin/bash -c 'printf "%s\n" "$3" > "$1" && chmod 644 "$1" && install -d -m 755 "$2" &&
+    find "$2" -type f -exec chown root:root {} + -exec chmod 600 {} +' \
     _ "$RULE" "$WG_DIR" "$RULE_JS"
 }
 
@@ -39,7 +39,7 @@ tunnel_down() {
   fi
 }
 
-if [[ ! -r "$WG_DIR" ]]; then
+if [[ ! -r "$WG_DIR" || -n "$(find "$WG_DIR" -type f \( ! -user root -o -perm /077 \) -print -quit)" ]]; then
   setup || { notify "Setup cancelled, can't manage tunnels" 5000; exit 1; }
 fi
 

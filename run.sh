@@ -26,6 +26,12 @@ for arg in "$@"; do
   [[ "$arg" == "--yes" || "$arg" == "-y" ]] && YES_ALL=1
 done
 
+if ! pacman-conf --repo-list | grep -qx multilib; then
+  echo "Error: the multilib repository is disabled, and steam needs it." >&2
+  echo "Uncomment [multilib] and its Include line in /etc/pacman.conf, then re-run this script." >&2
+  exit 1
+fi
+
 echo "Requesting sudo once..."
 sudo -v
 while true; do sudo -n true; sleep 60; done 2>/dev/null &
@@ -36,7 +42,8 @@ mkdir -p ~/media/{photos,video,music} ~/notes ~/docs ~/downloads ~/media/photos/
 
 if [[ ! -d ~/media/photos/wallpapers/.git ]]; then
   if prompt_yn "Clone wallpaper repository to ~/media/photos/wallpapers/?"; then
-    git clone --depth 1 https://github.com/sucukopatra/wallpapers.git ~/media/photos/wallpapers
+    git clone --depth 1 https://github.com/sucukopatra/wallpapers.git ~/media/photos/wallpapers \
+      || echo "WARNING: could not clone the wallpapers; continuing without them." >&2
   fi
 fi
 
@@ -120,6 +127,9 @@ fi
 if command -v pkgfile >/dev/null 2>&1; then
     compgen -G "/var/cache/pkgfile/*.files" >/dev/null || sudo pkgfile --update
     enable_services pkgfile-update.timer
+fi
+if is_installed systemd-resolvconf; then
+    enable_services systemd-resolved
 fi
 if is_installed bluez; then
     enable_services bluetooth

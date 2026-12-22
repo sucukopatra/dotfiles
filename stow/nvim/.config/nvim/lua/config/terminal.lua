@@ -4,7 +4,7 @@
 -- see config/keymaps.lua). Hiding closes only the window; the shell keeps
 -- running in its buffer until you `exit` it.
 --
--- run(): one throwaway window for `<leader>cc` (after/ftplugin/{c,racket}.lua).
+-- run(): one throwaway window for `<leader>cc` (after/ftplugin/c.lua).
 -- Each run replaces the previous one in the same window and stops its process,
 -- so the program always starts fresh.
 local M = {}

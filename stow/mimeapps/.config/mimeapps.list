@@ -25,19 +25,19 @@ application/pdf=org.pwmt.zathura-pdf-mupdf.desktop
 application/epub+zip=org.pwmt.zathura-pdf-mupdf.desktop
 
 # Text
-text/plain=nvim.desktop
-text/markdown=nvim.desktop
-text/x-csrc=nvim.desktop
-text/x-chdr=nvim.desktop
-text/x-c++src=nvim.desktop
-text/x-csharp=nvim.desktop
-text/x-python=nvim.desktop
-text/x-lua=nvim.desktop
-application/json=nvim.desktop
-application/toml=nvim.desktop
-application/x-yaml=nvim.desktop
-application/x-shellscript=nvim.desktop
-text/x-shellscript=nvim.desktop
+text/plain=org.neovim.nvim.desktop
+text/markdown=org.neovim.nvim.desktop
+text/x-csrc=org.neovim.nvim.desktop
+text/x-chdr=org.neovim.nvim.desktop
+text/x-c++src=org.neovim.nvim.desktop
+text/x-csharp=org.neovim.nvim.desktop
+text/x-python=org.neovim.nvim.desktop
+text/x-lua=org.neovim.nvim.desktop
+application/json=org.neovim.nvim.desktop
+application/toml=org.neovim.nvim.desktop
+application/x-yaml=org.neovim.nvim.desktop
+application/x-shellscript=org.neovim.nvim.desktop
+text/x-shellscript=org.neovim.nvim.desktop
 
 # Images
 image/png=org.gnome.Loupe.desktop

@@ -89,8 +89,8 @@ write_rule() {
 # so they survive card0/card1 renumbering between boots.
 setup_gpu_udev() {
   local intel_bdf nvidia_bdf intel_pci nvidia_pci
-  intel_bdf="$(lspci -d ::03xx | grep -i 'intel' | head -1 | cut -f1 -d' ')"
-  nvidia_bdf="$(lspci -d ::03xx | grep -i 'nvidia' | head -1 | cut -f1 -d' ')"
+  intel_bdf="$(lspci -d ::03xx | grep -i 'intel' | head -1 | cut -f1 -d' ' || true)"
+  nvidia_bdf="$(lspci -d ::03xx | grep -i 'nvidia' | head -1 | cut -f1 -d' ' || true)"
 
   if [[ -z "$intel_bdf" || -z "$nvidia_bdf" ]]; then
     echo "  WARNING: could not detect both Intel and NVIDIA display controllers; skipping." >&2
@@ -120,6 +120,7 @@ setup_gpu_udev() {
 install_vstuc() {
   local dir=~/.local/share/vstuc
   local dll
+  mkdir -p "$dir"
   dll="$(find "$dir" -type f -name UnityDebugAdapter.dll -print -quit 2>/dev/null)"
   if [[ -n "$dll" ]]; then
     echo "  unchanged: $dll"
@@ -141,7 +142,6 @@ install_vstuc() {
     return 0
   fi
 
-  mkdir -p "$dir"
   unzip -qo "$tmp/vstuc.vsix" -d "$dir"
   rm -rf "$tmp"
 

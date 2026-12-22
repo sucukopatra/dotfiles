@@ -61,18 +61,5 @@ return {
     "windwp/nvim-autopairs",
     event = "InsertEnter",
     opts = {},
-    config = function(_, opts)
-      local npairs = require("nvim-autopairs")
-      npairs.setup(opts)
-      -- In Racket ' and ` are quote prefixes ('(1 2), `(a ,b)), not delimiters.
-      -- Conditions run in order and the first non-nil answer wins, so this has
-      -- to go first to override the rules' own "pair here" checks.
-      local cond = require("nvim-autopairs.conds")
-      for _, char in ipairs({ "'", "`" }) do
-        for _, rule in ipairs(npairs.get_rules(char)) do
-          rule:with_pair(cond.not_filetypes({ "racket" }), 1)
-        end
-      end
-    end,
   },
 }
