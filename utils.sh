@@ -35,10 +35,6 @@ enable_user_services() {
 is_installed() { pacman -Qi "$1" &>/dev/null
 }
 
-is_group_installed() {
-  pacman -Qg "$1" &>/dev/null
-}
-
 system_upgrade() {
   local -a args=(-Syu)
   [[ "${YES_ALL:-0}" == "1" ]] && args+=(--noconfirm)
@@ -50,7 +46,7 @@ install_packages() {
   local to_install=()
 
   for pkg in "${packages[@]}"; do
-    if ! is_installed "$pkg" && ! is_group_installed "$pkg"; then
+    if ! is_installed "$pkg"; then
       to_install+=("$pkg")
     fi
   done
