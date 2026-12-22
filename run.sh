@@ -57,7 +57,7 @@ else
 fi
 
 install_yay
-install_packages stow
+sudo pacman -S --needed --noconfirm stow
 prompt_yn "Install system utilities?" && { echo "Installing system utilities..."; install_packages "${SYSTEM_UTILS[@]}"; }
 prompt_yn "Install development tools?" && { echo "Installing development tools..."; install_packages "${DEV_TOOLS[@]}"; }
 prompt_yn "Install system maintenance tools?" && { echo "Installing system maintenance tools..."; install_packages "${MAINTENANCE[@]}"; }
@@ -76,7 +76,7 @@ if command -v tlp >/dev/null 2>&1 && prompt_yn "Enable TLP power management?"; t
   sudo systemctl enable --now tlp.service
 fi
 
-if prompt_yn "Set up ly display manager?"; then
+if is_installed ly && prompt_yn "Set up ly display manager?"; then
   echo "Setting up ly display manager..."
   for dm in gdm sddm lightdm lxdm greetd; do
     is_installed "$dm" || continue

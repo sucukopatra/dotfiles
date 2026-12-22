@@ -55,7 +55,8 @@ install_packages() {
 
   if [ ${#to_install[@]} -ne 0 ]; then
     echo "installing: ${to_install[*]}"
-    yay -S --needed --noconfirm "${to_install[@]}"
+    yay -S --needed --noconfirm "${to_install[@]}" \
+      || echo "WARNING: some packages failed: ${to_install[*]}" >&2
   fi
 }
 
@@ -308,7 +309,7 @@ setup_pimsync() {
     (umask 077; printf '%s\n' "$url" "$user" "$pass" > "$creds")
     echo "  written:   $creds"
   fi
-  enable_user_services pimsync
+  systemctl --user enable --now --no-block pimsync
 }
 
 stow_packages() {
