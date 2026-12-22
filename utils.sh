@@ -279,7 +279,7 @@ EOF
 }
 
 setup_pimsync() {
-  local creds=~/.local/share/pimsync/credentials url user pass
+  local creds=~/.local/share/pimsync/credentials url user pass code
 
   mkdir -p ~/.local/share/calendars "${creds%/*}"
   if [[ -s "$creds" ]]; then
@@ -295,6 +295,15 @@ setup_pimsync() {
     if [[ -z "$url" || -z "$user" || -z "$pass" ]]; then
       echo "  WARNING: missing Radicale details; skipping calendar sync." >&2
       return 0
+    fi
+    code="$(printf 'Authorization: Basic %s' "$(printf '%s' "$user:$pass" | base64 -w0)" \
+      | curl -sL --max-time 20 -X PROPFIND -H 'Depth: 0' -H @- -o /dev/null -w '%{http_code}' "$url" || true)"
+    if [[ "$code" == 401 ]]; then
+      echo "  WARNING: $url rejected that login; nothing saved. Re-run to try again." >&2
+      return 0
+    elif [[ "$code" != 2* ]]; then
+      echo "  WARNING: could not check the login at $url (HTTP $code); saving it anyway." >&2
+      echo "           If sync fails later, delete $creds and re-run." >&2
     fi
     (umask 077; printf '%s\n' "$url" "$user" "$pass" > "$creds")
     echo "  written:   $creds"

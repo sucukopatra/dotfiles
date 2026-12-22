@@ -14,6 +14,7 @@ queue_next() {
       \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' -o -iname '*.gif' \) -print0 \
     | shuf -z -n 1 | tr -d '\0')
   if [[ -z "$pick" ]]; then
+    [[ -n "$(find "$WALLPAPER_DIR" -samefile "$NEXT" -print -quit 2>/dev/null)" ]] && return
     dunstify -a random-wallpaper "Wallpaper" "No images found in $WALLPAPER_DIR" -t 3000
     exit 1
   fi
