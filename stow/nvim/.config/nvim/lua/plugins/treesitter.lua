@@ -46,7 +46,7 @@ return {
     -- FileType, so this is always the right buffer.
     vim.api.nvim_create_autocmd("FileType", {
       group = group,
-      desc = "Start treesitter highlighting and indenting",
+      desc = "Start treesitter highlighting",
       callback = function(args)
         local lang = vim.treesitter.language.get_lang(vim.bo[args.buf].filetype)
         if not lang then
@@ -59,7 +59,6 @@ return {
           return
         end
         vim.treesitter.start(args.buf, lang)
-        vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
         vim.b[args.buf].ts_folds = true
       end,
     })

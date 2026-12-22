@@ -134,7 +134,8 @@ if command -v pkgfile >/dev/null 2>&1; then
 fi
 if is_installed systemd-resolvconf; then
     enable_services systemd-resolved
-    sudo ln -sf /run/systemd/resolve/stub-resolv.conf /etc/resolv.conf
+    systemctl is-active --quiet systemd-resolved \
+      && sudo ln -sf /run/systemd/resolve/stub-resolv.conf /etc/resolv.conf
 fi
 if is_installed bluez; then
     enable_services bluetooth

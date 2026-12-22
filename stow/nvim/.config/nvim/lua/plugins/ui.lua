@@ -26,6 +26,11 @@ return {
     dependencies = { "nvim-mini/mini.icons" },
     opts = {
       winopts = {
+        on_create = function()
+          for _, key in ipairs({ "<C-h>", "<C-j>", "<C-k>", "<C-l>" }) do
+            vim.keymap.set("t", key, key, { buffer = true, nowait = true })
+          end
+        end,
         preview = {
           layout = "vertical",
           vertical = "down:55%",
