@@ -3,8 +3,9 @@
 prompt_yn() {
   local msg="$1" default="${2:-y}"
   if [[ "${YES_ALL:-0}" == "1" ]]; then
-    echo "$msg [auto: y]"
-    return 0
+    echo "$msg [auto: $default]"
+    [[ "$default" == "y" ]]
+    return
   fi
   local indicator
   [[ "$default" == "y" ]] && indicator="[Y/n]" || indicator="[y/N]"
@@ -283,6 +284,9 @@ setup_pimsync() {
   mkdir -p ~/.local/share/calendars "${creds%/*}"
   if [[ -s "$creds" ]]; then
     echo "  unchanged: $creds"
+  elif [[ "${YES_ALL:-0}" == "1" ]]; then
+    echo "  WARNING: no saved Radicale login; re-run without --yes to set up calendar sync." >&2
+    return 0
   else
     read -r -p "  Radicale URL: " url
     read -r -p "  Radicale username: " user
@@ -302,41 +306,21 @@ stow_packages() {
   local repo_dir
   repo_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 
-  local -a sys_dirs=(etc usr lib lib64 var opt srv run)
-  local pkg dir top sys src rel target_path target
+  local pkg src target_path
 
   for pkg in "$@"; do
-    target="$HOME"
-
-    for dir in "$repo_dir/stow/$pkg"/*/; do
-      [[ -d "$dir" ]] || continue
-      top="$(basename "$dir")"
-      for sys in "${sys_dirs[@]}"; do
-        [[ "$top" == "$sys" ]] && { target="/"; break 2; }
-      done
-    done
-
-    # Clear any real file sitting where a symlink needs to go, or stow refuses
+    # Back up any real file sitting where a symlink needs to go, or stow refuses
     # to adopt the package. Same for a symlink that doesn't resolve to this
     # repo's file (left behind when the repo moves): stow doesn't own it and
     # won't replace it. Paths are used as-is: packages store literal dotfiles
     # (stow/nvim/.config/...), not stow's dot- prefix form.
     while IFS= read -r -d '' src; do
-      rel="${src#"$repo_dir/stow/$pkg/"}"
-      target_path="${target%/}/$rel"
+      target_path="$HOME/${src#"$repo_dir/stow/$pkg/"}"
       if [[ -f "$target_path" || -L "$target_path" ]] && [[ ! "$target_path" -ef "$src" ]]; then
-        if [[ "$target" == "/" ]]; then
-          sudo rm -f "$target_path"
-        else
-          rm -f "$target_path"
-        fi
+        mv --backup=numbered "$target_path" "$target_path.bak"
       fi
     done < <(find "$repo_dir/stow/$pkg" -type f -print0)
 
-    if [[ "$target" == "/" ]]; then
-      sudo stow --no-folding -R --override='.*' -d "$repo_dir/stow" -t "$target" "$pkg"
-    else
-      stow --no-folding -R --override='.*' -d "$repo_dir/stow" -t "$target" "$pkg"
-    fi
+    stow --no-folding -R --override='.*' -d "$repo_dir/stow" -t "$HOME" "$pkg"
   done
 }

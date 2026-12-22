@@ -3,7 +3,11 @@ hl.env("HYPRCURSOR_SIZE", "24")
 -- iGPU only: Hyprland never opens the dGPU, so it can drop into RTD3 (0W).
 -- Use prime-run / __NV_PRIME_RENDER_OFFLOAD to wake the dGPU on demand (games).
 -- Note: external displays wired to the NVIDIA GPU won't work in this mode.
-hl.env("AQ_DRM_DEVICES", "/dev/dri/intel-igpu")
+local igpu = io.open("/dev/dri/intel-igpu")
+if igpu then
+  igpu:close()
+  hl.env("AQ_DRM_DEVICES", "/dev/dri/intel-igpu")
+end
 
 hl.env("LIBVA_DRIVER_NAME", "iHD") -- change iHD to nvidia if you want
 --hl.env("NVD_BACKEND", "direct")

@@ -19,7 +19,6 @@ application/x-bittorrent=org.qbittorrent.qBittorrent.desktop
 
 # Files
 inode/directory=org.gnome.Nautilus.desktop
-application/uproject=UnrealEditor.desktop
 
 # Documents
 application/pdf=org.pwmt.zathura-pdf-mupdf.desktop

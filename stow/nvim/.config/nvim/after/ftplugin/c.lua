@@ -1,3 +1,7 @@
+if vim.bo.filetype ~= "c" then
+  return
+end
+
 -- Mirrors the `make50` alias in the dotfiles' stow/zsh/.zshrc (CS50's own
 -- flags, libcs50 from the Arch package); change both together.
 local CC = "clang"

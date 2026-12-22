@@ -9,6 +9,4 @@
 	helper = !/usr/bin/gh auth git-credential
 [merge "unityyamlmerge"]
 	name = Unity SmartMerge
-	driver = /home/ender/dev/personal/unity/editor/6000.6.7f1/Editor/Data/Tools/UnityYAMLMerge merge -p %O %B %A %A
-[http]
-	sslverify = false
+	driver = "sh -c 'tool=$(ls -d ~/dev/personal/unity/editor/*/Editor/Data/Tools/UnityYAMLMerge 2>/dev/null | sort -V | tail -n 1); if \"$tool\" merge -h --force --fallback none \"$1\" \"$3\" \"$2\" \"$2.out\" && mv \"$2.out\" \"$2\"; then exit 0; fi; rm -f \"$2.out\"; git merge-file \"$2\" \"$1\" \"$3\"' _ %O %A %B"

@@ -50,6 +50,7 @@ else
 fi
 
 install_yay
+install_packages stow
 prompt_yn "Install system utilities?" && { echo "Installing system utilities..."; install_packages "${SYSTEM_UTILS[@]}"; }
 prompt_yn "Install development tools?" && { echo "Installing development tools..."; install_packages "${DEV_TOOLS[@]}"; }
 prompt_yn "Install system maintenance tools?" && { echo "Installing system maintenance tools..."; install_packages "${MAINTENANCE[@]}"; }
@@ -77,6 +78,7 @@ if prompt_yn "Set up ly display manager?"; then
   done
   systemctl is-enabled ly@tty2.service >/dev/null 2>&1 \
     || sudo systemctl enable ly@tty2.service
+  sudo install -Dm644 "$REPO_DIR/stow/ly/etc/ly/config.ini" /etc/ly/config.ini
 fi
 
 echo "Installing stow configs..."

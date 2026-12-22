@@ -28,7 +28,6 @@ vim.opt.expandtab = true
 vim.opt.ignorecase = true
 vim.opt.smartcase = true
 
-vim.opt.writebackup = false
 vim.opt.swapfile = false
 -- Undo files land in stdpath("state")/undo, which Neovim creates itself.
 vim.opt.undofile = true
