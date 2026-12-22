@@ -18,7 +18,8 @@ enable_services() {
     local service
 
     for service; do
-        sudo systemctl enable --now "$service"
+        sudo systemctl enable --now "$service" \
+            || echo "WARNING: could not start $service; continuing without it." >&2
     done
 }
 
@@ -26,7 +27,8 @@ enable_user_services() {
     local service
 
     for service; do
-        systemctl --user enable --now "$service"
+        systemctl --user enable --now "$service" \
+            || echo "WARNING: could not start $service; continuing without it." >&2
     done
 }
 
@@ -55,8 +57,13 @@ install_packages() {
 
   if [ ${#to_install[@]} -ne 0 ]; then
     echo "installing: ${to_install[*]}"
-    yay -S --needed --noconfirm "${to_install[@]}" \
-      || echo "WARNING: some packages failed: ${to_install[*]}" >&2
+    if ! yay -S --needed --noconfirm "${to_install[@]}"; then
+      echo "WARNING: group install failed; trying each package alone." >&2
+      for pkg in "${to_install[@]}"; do
+        yay -S --needed --noconfirm "$pkg" \
+          || echo "WARNING: could not install $pkg; continuing without it." >&2
+      done
+    fi
   fi
 }
 
@@ -143,7 +150,7 @@ install_vstuc() {
     return 0
   fi
 
-  unzip -qo "$tmp/vstuc.vsix" -d "$dir"
+  unzip -qo "$tmp/vstuc.vsix" -d "$dir" || true
   rm -rf "$tmp"
 
   dll="$(find "$dir" -type f -name UnityDebugAdapter.dll -print -quit 2>/dev/null)"
@@ -165,7 +172,7 @@ configure_unity_prefs() {
   # holds Hub state and PlayerPrefs).
   local prefs="$HOME/.local/share/unity3d/prefs"
 
-  if pgrep -x "Unity|unityhub-unity-" >/dev/null 2>&1; then
+  if pgrep -x "Unity(\.bin)?|unityhub-unity-" >/dev/null 2>&1; then
     echo "  WARNING: Unity Editor is running. Quit it and re-run, or Unity will" >&2
     echo "           overwrite these settings on exit. Skipping." >&2
     return 0

@@ -22,7 +22,7 @@ inode/directory=org.gnome.Nautilus.desktop
 
 # Documents
 application/pdf=org.pwmt.zathura-pdf-mupdf.desktop
-application/epub+zip=org.pwmt.zathura-pdf-mupdf.desktop
+application/epub+zip=com.github.johnfactotum.Foliate.desktop
 
 # Text
 text/plain=org.neovim.nvim.desktop

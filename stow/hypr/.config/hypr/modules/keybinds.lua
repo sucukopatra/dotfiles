@@ -25,7 +25,7 @@ hl.bind(mainMod .. "+G", hl.dsp.exec_cmd("pgrep -x pulsemixer && pkill pulsemixe
 
 -- Screenshots
 hl.bind("Print", hl.dsp.exec_cmd("pidof slurp || if area=$(slurp); then grim -g \"$area\" - | tee >(wl-copy) > $(xdg-user-dir PICTURES)/screenshots/$(date +'%s_grim.png') && dunstify \"Screenshot of the region taken\" -t 1000; fi"))
-hl.bind("SHIFT+Print", hl.dsp.exec_cmd("pidof slurp || if area=$(slurp); then grim -g \"$area\" - | tesseract stdin stdout quiet | wl-copy && dunstify \"OCR text copied\" -t 1000; fi"))
+hl.bind("SHIFT+Print", hl.dsp.exec_cmd("pidof slurp || if area=$(slurp); then grim -g \"$area\" - | tesseract stdin stdout -l eng+tur quiet | wl-copy && dunstify \"OCR text copied\" -t 1000; fi"))
 hl.bind(altMod .. "+Print", hl.dsp.exec_cmd("grim - | tee >(wl-copy) > $(xdg-user-dir PICTURES)/screenshots/$(date +'%s_grim.png') && dunstify \"Screenshot of the screen taken\" -t 1000"))
 
 -- Clipboard

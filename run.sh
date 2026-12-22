@@ -73,7 +73,7 @@ fi
 
 if command -v tlp >/dev/null 2>&1 && prompt_yn "Enable TLP power management?"; then
   echo "Enabling TLP..."
-  sudo systemctl enable --now tlp.service
+  enable_services tlp.service
 fi
 
 if is_installed ly && prompt_yn "Set up ly display manager?"; then
